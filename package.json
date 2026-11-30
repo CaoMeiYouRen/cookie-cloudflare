@@ -62,7 +62,7 @@
     "tsup": "^9.0.0",
     "tsx": "^4.21.0",
     "typescript": "^6.0.3",
-    "vercel": "^65.5.0",
+    "vercel": "^68.0.0",
     "wrangler": "^4.156.0"
   },
   "config": {
