@@ -100,7 +100,7 @@
     "await-to-js": "^3.0.0",
     "crypto-js": "^4.2.0",
     "dayjs": "^1.11.20",
-    "dotenv": "^18.0.9",
+    "dotenv": "^18.0.10",
     "fs-extra": "^11.3.6",
     "hono": "^4.13.16",
     "isomorphic-unfetch": "^4.0.2",
