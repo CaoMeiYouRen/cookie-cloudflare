@@ -5,7 +5,12 @@ import { StatusCode } from 'hono/utils/http-status'
 import logger from '@/middlewares/logger'
 
 export const errorhandler: ErrorHandler = (error: HTTPResponseError, c: Context) => {
-    const message = process.env.NODE_ENV === 'production' ? `${error.name}: ${error.message}` : error.stack
+    const isProduction = process.env.NODE_ENV === 'production'
+    let message = error.stack
+    if (isProduction) {
+        // 生产环境只对 HTTPException 返回其安全的 message，其余统一收敛，避免泄露路径与内部实现
+        message = error instanceof HTTPException ? error.message : 'Internal Server Error'
+    }
     let status = 500
     if (error instanceof HTTPException) {
         const response = error.getResponse()

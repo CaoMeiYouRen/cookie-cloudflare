@@ -5,6 +5,11 @@ compatibility_date = "2026-01-01"
 compatibility_flags = ["nodejs_compat"]
 [vars]
 CACHE_MAX_AGE = '3600'
+# MAX_BODY_SIZE = '10485760'
+# MAX_DECOMPRESSED_SIZE = '20971520'
+# RATE_LIMIT_MAX = '30'
+# RATE_LIMIT_WINDOW = '60000'
+# CORS_ORIGIN = ''
 # BASE_URL = ''
 # CLOUDFLARE_ZONE_ID = ''
 # CLOUDFLARE_API_KEY = ''

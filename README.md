@@ -167,6 +167,29 @@ bun run start:bun
 
 暂不支持，如有需要，请提 issue。
 
+## ⚙️ 环境变量
+
+完整示例见 [.env.example](.env.example)，复制为 `.env` 后按需修改（`.env` 不会提交到 git）。
+
+| 变量 | 默认值 | 说明 |
+| :--- | :--- | :--- |
+| `PORT` | `3000` | Node.js 运行端口 |
+| `TIMEOUT` | `60000` | 请求超时（毫秒） |
+| `LOGFILES` | `false` | 是否写入日志文件 |
+| `LOG_LEVEL` | `http` | 日志级别 |
+| `CACHE_MAX_AGE` | `3600` | 数据读取缓存时间（秒） |
+| `MAX_BODY_SIZE` | `10485760` | 单请求 body 大小上限（字节，默认 10MB） |
+| `MAX_DECOMPRESSED_SIZE` | `20971520` | gzip 解压后大小上限（字节，默认 20MB） |
+| `RATE_LIMIT_MAX` | `/update` 30、`/get` 120 | 同一 IP 在限流窗口内的最大请求数 |
+| `RATE_LIMIT_WINDOW` | `60000` | 限流窗口（毫秒） |
+| `CORS_ORIGIN` | 空 | 允许跨域的来源，逗号分隔；留空时仅放行浏览器扩展来源 |
+| `BASE_URL` | 空 | Cloudflare Workers 清理缓存时使用的基础 URL |
+| `CLOUDFLARE_ZONE_ID` / `CLOUDFLARE_API_KEY` / `CLOUDFLARE_EMAIL` | 空 | Cloudflare 缓存清理凭据 |
+
+> 限流在进程内实现：Node.js 单实例有效，Cloudflare Workers 按 isolate 独立计数。生产环境建议同时在 Cloudflare WAF / Rate Limiting Rules 或反向代理层配置限流。
+>
+> `uuid` 仅允许字母、数字、下划线和短横线（最长 128 个字符），以阻断路径穿越。
+
 ## 🛠️ 开发
 
 ```sh
