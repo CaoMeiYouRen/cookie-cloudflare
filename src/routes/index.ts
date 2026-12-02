@@ -4,11 +4,13 @@ import crypto from 'crypto'
 import fs from 'fs-extra'
 import { Hono, Context } from 'hono'
 import { env, getRuntimeKey } from 'hono/adapter'
-import { inflate } from 'pako'
 import CryptoJS from 'crypto-js'
 import { cache } from 'hono/cache'
 import { Bindings } from '../types'
 import logger from '@/middlewares/logger'
+import { rateLimit } from '@/middlewares/rate-limit'
+import { inflateToString } from '@/utils/inflate'
+import { isValidUuid, resolveDataFilePath } from '@/utils/uuid'
 
 const { writeFile, readFile } = fs
 
@@ -25,20 +27,28 @@ if (runtime === 'node' || runtime === 'bun') {
 const app = new Hono<{ Bindings: Bindings }>()
 
 // 处理数据更新请求
-app.post('/update', async (c) => {
-    const CACHE_MAX_AGE = parseInt(env(c).CACHE_MAX_AGE) || 3600
+app.post('/update', rateLimit(30, 60_000), async (c) => {
     let body = {} as Record<string, string>
     const contentEncoding = c.req.header('Content-Encoding')
 
     if (contentEncoding === 'gzip') {
-        // 如果是 gzip 压缩的，先解压
-        const decompressedBody = inflate(await c.req.arrayBuffer(), { to: 'string' })
-        body = JSON.parse(decompressedBody)// 解析 gzip
+        // 如果是 gzip 压缩的，先解压；限制解压后大小，避免解压炸弹
+        const MAX_DECOMPRESSED_SIZE = parseInt(env(c).MAX_DECOMPRESSED_SIZE) || 20 * 1024 * 1024
+        try {
+            const decompressedBody = inflateToString(await c.req.arrayBuffer(), MAX_DECOMPRESSED_SIZE)
+            body = JSON.parse(decompressedBody)// 解析 gzip
+        } catch (error) {
+            logger.warn(`Invalid gzip body: ${error}`)
+            return c.text('Bad Request', 400)
+        }
     }
     // type 是加密方式，用于向下兼容
     // type = 'crypto-js' | 'crypto'
     const { encrypted, uuid, type } = body
     if (!encrypted || !uuid) {
+        return c.text('Bad Request', 400)
+    }
+    if (!isValidUuid(uuid)) {
         return c.text('Bad Request', 400)
     }
     const content = JSON.stringify({ encrypted, type })
@@ -86,7 +96,7 @@ app.post('/update', async (c) => {
         }
     }
     // 否则，存储到本地 data 文件夹
-    const filePath = path.join(dataDir, `${uuid}.json`)
+    const filePath = resolveDataFilePath(dataDir, uuid)
     await writeFile(filePath, content)
 
     if (await readFile(filePath, 'utf-8') === content) {
@@ -96,7 +106,11 @@ app.post('/update', async (c) => {
 })
 
 // 处理数据获取请求
-app.on(['GET', 'POST'], '/get/:uuid', (c, next) => {
+app.on(['GET', 'POST'], '/get/:uuid', rateLimit(120, 60_000), (c, next) => {
+    // 带 body 的 GET（密码解密请求）响应内容与 body 相关，不能进入共享缓存
+    if (c.req.method !== 'GET' || c.req.raw.body) {
+        return next()
+    }
     const CACHE_MAX_AGE = parseInt(env(c).CACHE_MAX_AGE) || 7200
     return cache({
         cacheName: `${c.req.method} /get/:uuid`,
@@ -106,7 +120,6 @@ app.on(['GET', 'POST'], '/get/:uuid', (c, next) => {
         // },
     })(c, next)
 }, async (c) => {
-    const CACHE_MAX_AGE = parseInt(env(c).CACHE_MAX_AGE) || 7200
     let body = {} as Record<string, string>
     const contentType = c.req.header('Content-Type')
     if (contentType?.includes('application/x-www-form-urlencoded')) {
@@ -117,7 +130,7 @@ app.on(['GET', 'POST'], '/get/:uuid', (c, next) => {
 
     const { password } = body
     const { uuid } = c.req.param()
-    if (!uuid) {
+    if (!isValidUuid(uuid)) {
         return c.text('Bad Request', 400)
     }
     let dataText = ''
@@ -140,7 +153,7 @@ app.on(['GET', 'POST'], '/get/:uuid', (c, next) => {
         }
     } else {
         // 否则，从本地 data 文件夹读取数据
-        const filePath = path.join(dataDir, `${uuid}.json`)
+        const filePath = resolveDataFilePath(dataDir, uuid)
         if (!existsSync(filePath)) {
             return c.text('Not Found', 404)
         }
@@ -154,6 +167,8 @@ app.on(['GET', 'POST'], '/get/:uuid', (c, next) => {
         c.header('Content-Type', 'application/json')
         return c.text(dataText)
     }
+    // 解密结果包含明文 Cookie，禁止任何中间层缓存
+    c.header('Cache-Control', 'no-store')
     // type 是加密方式，用于向下兼容
     // type = 'crypto-js' | 'crypto'
     const { type, encrypted } = JSON.parse(dataText)

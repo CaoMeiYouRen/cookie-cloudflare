@@ -36,7 +36,8 @@
     "dev:vercel": "vercel dev",
     "deploy:vercel": "vercel",
     "dev:wrangler": "wrangler dev --env dev",
-    "deploy:wrangler": "wrangler deploy"
+    "deploy:wrangler": "wrangler deploy",
+    "test": "vitest run"
   },
   "devDependencies": {
     "@commitlint/cli": "^21.2.4",
@@ -63,6 +64,7 @@
     "tsx": "^4.21.0",
     "typescript": "^6.0.3",
     "vercel": "^68.0.0",
+    "vitest": "^5.1.2",
     "wrangler": "^4.156.0"
   },
   "config": {
