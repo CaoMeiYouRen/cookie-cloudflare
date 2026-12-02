@@ -1,5 +1,14 @@
 # cookie-cloudflare
 
+## [1.5.1](https://github.com/CaoMeiYouRen/cookie-cloudflare/compare/v1.5.0...v1.5.1) (2026-12-02)
+
+
+### 🐛 Bug 修复
+
+* **ci:** 修复发布说明生成失败 ([b247c78](https://github.com/CaoMeiYouRen/cookie-cloudflare/commit/b247c78))
+* **security:** 移除环境变量日志并停止跟踪 .env ([b6813db](https://github.com/CaoMeiYouRen/cookie-cloudflare/commit/b6813db))
+* **security:** 阻断路径穿越并加固上传、缓存与 CORS ([650712f](https://github.com/CaoMeiYouRen/cookie-cloudflare/commit/650712f))
+
 # [1.5.0](https://github.com/CaoMeiYouRen/cookie-cloudflare/compare/v1.4.1...v1.5.0) (2026-02-07)
 
 
