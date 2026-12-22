@@ -29,7 +29,8 @@ jobs:
       - name: Setup Node.js environment
         uses: actions/setup-node@v6
         with:
-          node-version: "22.18.0"
+          # semantic-release 26 要求 Node >=26.13，semantic-release-cmyr-config 要求 ^22.22.2 || >=24.15
+          node-version: "26.13.0"
           cache: "pnpm"
       - run: pnpm i --frozen-lockfile
       - run: pnpm run lint
