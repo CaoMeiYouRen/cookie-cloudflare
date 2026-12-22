@@ -3,7 +3,6 @@ packages:
 strictPeerDependencies: false
 overrides:
   compare-func: ^2.0.0
-  undici@6: ^6.29.1
   undici@7: ^7.30.1
   ip-address: ^10.5.1
   ansi-regex@4: ^4.1.1
@@ -29,15 +28,6 @@ allowBuilds:
   sharp: true
   workerd: true
 minimumReleaseAgeExclude:
-  - "@cloudflare/workers-types@4.20260530.1"
-  - "@commitlint/cli@21.0.2"
-  - "@commitlint/is-ignored@21.0.2"
-  - "@commitlint/lint@21.0.2"
-  - "@commitlint/load@21.0.2"
-  - "@commitlint/message@21.0.2"
-  - "@commitlint/parse@21.0.2"
-  - "@commitlint/read@21.0.2"
-  - "@commitlint/rules@21.0.2"
-  - "@commitlint/top-level@21.0.2"
   - minimatch@11.0.20
   - tar@8.1.12
+  - hono@5.0.5

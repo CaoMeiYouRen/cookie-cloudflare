@@ -7,7 +7,7 @@
   <a href="https://github.com/CaoMeiYouRen/cookie-cloudflare/actions?query=workflow%3ARelease" target="_blank">
     <img alt="GitHub Workflow Status" src="https://img.shields.io/github/actions/workflow/status/CaoMeiYouRen/cookie-cloudflare/release.yml?branch=master">
   </a>
-  <img src="https://img.shields.io/badge/node-%3E%3D18-blue.svg" />
+  <img src="https://img.shields.io/badge/node-%3E%3D22.18-blue.svg" />
   <a href="https://github.com/CaoMeiYouRen/cookie-cloudflare#readme" target="_blank">
     <img alt="Documentation" src="https://img.shields.io/badge/documentation-yes-brightgreen.svg" />
   </a>
@@ -34,7 +34,7 @@
 ## 📦 依赖要求
 
 
-- node >=18
+- node >=22.18.0
 
 ## 🚀 部署
 

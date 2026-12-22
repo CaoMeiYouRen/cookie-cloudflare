@@ -25,10 +25,11 @@ jobs:
       - name: Setup Node.js@lts environment
         uses: actions/setup-node@v6
         with:
-          node-version: "lts/*"
+          node-version: "22.18.0"
           cache: "pnpm"
       - run: pnpm i --frozen-lockfile
       - run: pnpm run lint
+      - run: pnpm run typecheck
       - run: pnpm run build
   build:
     needs: test # 等待 test 执行成功
@@ -110,6 +111,7 @@ jobs:
           bun-version: latest
       - run: bun install
       - run: bun run lint
+      - run: bun run typecheck
       - run: bun run build
   bun-build:
     needs: bun-test # 等待 test 执行成功

@@ -19,10 +19,11 @@
     "dist"
   ],
   "engines": {
-    "node": ">=18"
+    "node": ">=22.18.0"
   },
   "scripts": {
-    "lint": "cross-env NODE_ENV=production eslint src --fix --ext .ts,.js,.cjs,.mjs",
+    "lint": "cross-env NODE_ENV=production eslint src tests --fix --ext .ts,.js,.cjs,.mjs",
+    "typecheck": "tsc --noEmit",
     "release": "semantic-release",
     "prebuild": "rimraf dist",
     "build": "cross-env NODE_ENV=production tsup",
@@ -48,13 +49,14 @@
     "@types/node": "^26.6.11",
     "@types/pako": "^3.0.0",
     "@vercel/nft": "^1.11.16",
+    "@vitest/coverage-v8": "5.1.2",
     "commitizen": "^4.3.1",
     "commitlint-config-cmyr": "^1.0.1",
     "cross-env": "^10.1.0",
     "cz-conventional-changelog-cmyr": "^2.0.1",
     "debug": "^4.4.3",
-    "eslint": "^10.16.0",
-    "eslint-config-cmyr": "^2.3.1",
+    "eslint": "^10.17.0",
+    "eslint-config-cmyr": "^3.0.0",
     "husky": "^9.1.7",
     "lint-staged": "^17.6.2",
     "rimraf": "^6.1.4",
@@ -64,7 +66,7 @@
     "tsx": "^4.21.0",
     "typescript": "^6.0.3",
     "vercel": "^68.0.0",
-    "vitest": "^5.1.2",
+    "vitest": "5.1.2",
     "wrangler": "^4.156.0"
   },
   "config": {
@@ -97,14 +99,14 @@
     "url": "https://github.com/CaoMeiYouRen/cookie-cloudflare/issues"
   },
   "dependencies": {
-    "@cloudflare/workers-types": "^5.20261127.1",
-    "@hono/node-server": "^2.1.11",
+    "@cloudflare/workers-types": "^5.20261217.1",
+    "@hono/node-server": "^2.1.13",
     "await-to-js": "^3.0.0",
     "crypto-js": "^4.2.0",
     "dayjs": "^1.11.20",
     "dotenv": "^18.0.10",
     "fs-extra": "^11.3.6",
-    "hono": "^4.13.23",
+    "hono": "^5.0.5",
     "isomorphic-unfetch": "^4.0.2",
     "lodash-es": "^4.17.23",
     "pako": "^3.0.3",

@@ -29,10 +29,11 @@ jobs:
       - name: Setup Node.js environment
         uses: actions/setup-node@v6
         with:
-          node-version: "lts/*"
+          node-version: "22.18.0"
           cache: "pnpm"
       - run: pnpm i --frozen-lockfile
       - run: pnpm run lint
+      - run: pnpm run typecheck
       - run: pnpm run build
       - env:
           # GH_TOKEN: ${{ secrets.GH_TOKEN }}
