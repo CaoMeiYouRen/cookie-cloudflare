@@ -1,4 +1,4 @@
-import { handle } from '@hono/node-server/vercel'
+import { getRequestListener } from '@hono/node-server'
 import app from './app'
 import logger from './middlewares/logger'
 
@@ -12,4 +12,4 @@ export const config = {
 
 logger.info('cookie-cloudflare 云函数启动成功')
 
-export default handle(app)
+export default getRequestListener(app.fetch)

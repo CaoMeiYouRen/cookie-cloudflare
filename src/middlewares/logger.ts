@@ -41,30 +41,38 @@ async function createLogger() {
                     }),
                 ),
             }),
-            LOGFILES && new DailyRotateFile({
-                ...dailyRotateFileOption,
-                filename: '%DATE%.log',
-            }),
-            LOGFILES && new DailyRotateFile({
-                ...dailyRotateFileOption,
-                level: 'error',
-                filename: '%DATE%.errors.log',
-            }),
-        ].filter(Boolean),
-        exceptionHandlers: [
-            LOGFILES && new DailyRotateFile({
-                ...dailyRotateFileOption,
-                level: 'error',
-                filename: '%DATE%.errors.log',
-            }),
-        ].filter(Boolean),
-        rejectionHandlers: [
-            LOGFILES && new DailyRotateFile({
-                ...dailyRotateFileOption,
-                level: 'error',
-                filename: '%DATE%.errors.log',
-            }),
-        ].filter(Boolean),
+            ...(LOGFILES
+                ? [
+                    new DailyRotateFile({
+                        ...dailyRotateFileOption,
+                        filename: '%DATE%.log',
+                    }),
+                    new DailyRotateFile({
+                        ...dailyRotateFileOption,
+                        level: 'error',
+                        filename: '%DATE%.errors.log',
+                    }),
+                ]
+                : []),
+        ],
+        exceptionHandlers: LOGFILES
+            ? [
+                new DailyRotateFile({
+                    ...dailyRotateFileOption,
+                    level: 'error',
+                    filename: '%DATE%.errors.log',
+                }),
+            ]
+            : [],
+        rejectionHandlers: LOGFILES
+            ? [
+                new DailyRotateFile({
+                    ...dailyRotateFileOption,
+                    level: 'error',
+                    filename: '%DATE%.errors.log',
+                }),
+            ]
+            : [],
     })
     return winstonLogger
 }

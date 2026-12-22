@@ -1,20 +1,19 @@
 import { Context } from 'hono'
 import { HTTPException } from 'hono/http-exception'
 import { ErrorHandler, HTTPResponseError, NotFoundHandler } from 'hono/types'
-import { StatusCode } from 'hono/utils/http-status'
+import { ContentfulStatusCode } from 'hono/utils/http-status'
 import logger from '@/middlewares/logger'
 
-export const errorhandler: ErrorHandler = (error: HTTPResponseError, c: Context) => {
+export const errorhandler: ErrorHandler = (error: Error | HTTPResponseError, c: Context) => {
     const isProduction = process.env.NODE_ENV === 'production'
     let message = error.stack
     if (isProduction) {
         // 生产环境只对 HTTPException 返回其安全的 message，其余统一收敛，避免泄露路径与内部实现
         message = error instanceof HTTPException ? error.message : 'Internal Server Error'
     }
-    let status = 500
+    let status: ContentfulStatusCode = 500
     if (error instanceof HTTPException) {
-        const response = error.getResponse()
-        status = response.status
+        status = error.status
     }
     const method = c.req.method
     const requestPath = c.req.path
@@ -22,7 +21,7 @@ export const errorhandler: ErrorHandler = (error: HTTPResponseError, c: Context)
     return c.json({
         status,
         message,
-    }, status as StatusCode)
+    }, status)
 }
 
 export const notFoundHandler: NotFoundHandler = (c: Context) => {

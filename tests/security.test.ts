@@ -1,6 +1,6 @@
 import { gzipSync } from 'zlib'
-import fs from 'fs-extra'
 import path from 'path'
+import fs from 'fs-extra'
 import { afterAll, beforeEach, describe, expect, it } from 'vitest'
 import app from '../src/app'
 import { inflateToString } from '../src/utils/inflate'
@@ -20,7 +20,7 @@ async function postUpdate(body: Uint8Array, headers: Record<string, string> = {}
             'Content-Encoding': 'gzip',
             ...headers,
         },
-        body,
+        body: new Uint8Array(body),
     })
 }
 

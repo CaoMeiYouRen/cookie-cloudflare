@@ -1,5 +1,6 @@
 import { Context, MiddlewareHandler } from 'hono'
 import { env } from 'hono/adapter'
+import { routePath } from 'hono/route'
 import { Bindings } from '../types'
 
 interface RateLimitEntry {
@@ -51,7 +52,7 @@ export function rateLimit(defaultMax: number, defaultWindowMs: number): Middlewa
         const max = parseInt(env(c).RATE_LIMIT_MAX) || defaultMax
         const windowMs = parseInt(env(c).RATE_LIMIT_WINDOW) || defaultWindowMs
         const now = Date.now()
-        const key = `${getClientIp(c)}:${c.req.routePath}`
+        const key = `${getClientIp(c)}:${routePath(c)}`
         let entry = buckets.get(key)
         if (!entry || entry.resetAt <= now) {
             entry = {

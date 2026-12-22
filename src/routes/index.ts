@@ -188,7 +188,7 @@ function cookieDecrypt(uuid: string, encrypted: string, password: string) {
 }
 
 const AES = {
-    encrypt: async (value: string, key: string, iv?: Uint8Array) => crypto.subtle.encrypt(
+    encrypt: async (value: string, key: string, iv: Uint8Array<ArrayBuffer> = new Uint8Array(16)) => crypto.subtle.encrypt(
         {
             name: 'AES-CBC',
             iv,
@@ -197,7 +197,7 @@ const AES = {
         new TextEncoder().encode(value),
     ).then((buff) => Buffer.from(new Uint8Array(buff)).toString('base64'), // 将结果转换为base64
     ),
-    decrypt: async (value: string, key: string, iv?: Uint8Array) => {
+    decrypt: async (value: string, key: string, iv: Uint8Array<ArrayBuffer> = new Uint8Array(16)) => {
         // 从 base64 解码
         const valueBuff = Buffer.from(value, 'base64')
         return crypto.subtle.decrypt(
