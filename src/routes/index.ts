@@ -19,9 +19,8 @@ let dataDir: string
 if (runtime === 'node' || runtime === 'bun') {
     // 设置数据目录
     dataDir = path.join(process.cwd(), 'data')
-    if (!existsSync(dataDir)) {
-        mkdirSync(dataDir)
-    }
+    // 并发测试/启动时多个进程可能同时创建目录，recursive 保证幂等
+    mkdirSync(dataDir, { recursive: true })
 }
 
 const app = new Hono<{ Bindings: Bindings }>()
