@@ -1,5 +1,12 @@
 # cookie-cloudflare
 
+## [1.5.3](https://github.com/CaoMeiYouRen/cookie-cloudflare/compare/v1.5.2...v1.5.3) (2026-12-28)
+
+
+### 🐛 Bug 修复
+
+* **package:** 固定 pnpm 版本以修复 Workers Builds 构建失败 ([fd313e6](https://github.com/CaoMeiYouRen/cookie-cloudflare/commit/fd313e6))
+
 ## [1.5.2](https://github.com/CaoMeiYouRen/cookie-cloudflare/compare/v1.5.1...v1.5.2) (2026-12-21)
 
 
