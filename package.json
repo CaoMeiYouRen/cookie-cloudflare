@@ -5,6 +5,7 @@
   "author": "CaoMeiYouRen",
   "private": true,
   "license": "AGPL-3.0",
+  "packageManager": "pnpm@11.28.5",
   "main": "dist/index.mjs",
   "module": "dist/index.mjs",
   "exports": {
