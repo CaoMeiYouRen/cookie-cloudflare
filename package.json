@@ -46,7 +46,7 @@
     "@types/lodash-es": "^4.17.12",
     "@types/node": "^26.6.12",
     "@types/pako": "^3.0.0",
-    "@vercel/nft": "^1.11.16",
+    "@vercel/nft": "^1.11.23",
     "@vitest/coverage-v8": "5.1.2",
     "commitizen": "^4.3.1",
     "commitlint-config-cmyr": "^1.0.1",
