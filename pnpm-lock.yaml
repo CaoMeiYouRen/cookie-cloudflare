@@ -94,8 +94,8 @@ importers:
         specifier: ^3.0.0
         version: 3.0.0
       '@vercel/nft':
-        specifier: ^1.11.16
-        version: 1.11.16(rollup@4.66.0)(supports-color@10.0.0)
+        specifier: ^1.11.23
+        version: 1.11.23(rollup@4.66.0)(supports-color@10.0.0)
       '@vitest/coverage-v8':
         specifier: 5.1.2
         version: 5.1.2(vitest@5.1.2)
@@ -2214,13 +2214,13 @@ packages:
     peerDependencies:
       '@vercel/build-utils': 15.17.0
 
-  '@vercel/nft@1.11.16':
-    resolution: {integrity: sha512-xbFSa9AD75QuT8XSWDR/3M3CWk5XFw3gXiDp4bJXy0EEAc7fa8G6NGgXX/FHuX90R8s2JkQrlTYH/FZ+kmqXHg==}
+  '@vercel/nft@1.11.2':
+    resolution: {integrity: sha512-joJ/I0qH6GN+aB+GH1Eq5ID2BEbp0PbBNjXmOz1EpaE3uYN7PwQ2Gou6hfw5zwRTYj6EcHzLlk78gkJY15lp2w==}
     engines: {node: '>=20'}
     hasBin: true
 
-  '@vercel/nft@1.11.2':
-    resolution: {integrity: sha512-joJ/I0qH6GN+aB+GH1Eq5ID2BEbp0PbBNjXmOz1EpaE3uYN7PwQ2Gou6hfw5zwRTYj6EcHzLlk78gkJY15lp2w==}
+  '@vercel/nft@1.11.23':
+    resolution: {integrity: sha512-EO1PceB3+TCx/DC6hWkfLzBuFN+ng3WVxvCvO/TmbePYDoDOFw0/izN7gAoIeVikwTEsXA7dqRplsLdHfJ12Gw==}
     engines: {node: '>=20'}
     hasBin: true
 
@@ -7339,25 +7339,6 @@ snapshots:
       - supports-color
     optional: true
 
-  '@vercel/nft@1.11.16(rollup@4.66.0)(supports-color@10.0.0)':
-    dependencies:
-      '@mapbox/node-pre-gyp': 2.0.0(supports-color@10.0.0)
-      '@rollup/pluginutils': 5.4.0(rollup@4.66.0)
-      acorn: 8.18.0
-      acorn-import-attributes: 1.9.5(acorn@8.18.0)
-      async-sema: 3.1.1
-      bindings: 1.5.0
-      estree-walker: 2.0.2
-      glob: 14.0.9
-      graceful-fs: 4.2.11
-      node-gyp-build: 4.8.4
-      picomatch: 4.0.7
-      resolve-from: 5.0.0
-    transitivePeerDependencies:
-      - encoding
-      - rollup
-      - supports-color
-
   '@vercel/nft@1.11.2(rollup@4.66.0)(supports-color@10.0.0)':
     dependencies:
       '@mapbox/node-pre-gyp': 2.0.0(supports-color@10.0.0)
@@ -7377,6 +7358,25 @@ snapshots:
       - rollup
       - supports-color
     optional: true
+
+  '@vercel/nft@1.11.23(rollup@4.66.0)(supports-color@10.0.0)':
+    dependencies:
+      '@mapbox/node-pre-gyp': 2.0.0(supports-color@10.0.0)
+      '@rollup/pluginutils': 5.4.0(rollup@4.66.0)
+      acorn: 8.18.0
+      acorn-import-attributes: 1.9.5(acorn@8.18.0)
+      async-sema: 3.1.1
+      bindings: 1.5.0
+      estree-walker: 2.0.2
+      glob: 14.0.9
+      graceful-fs: 4.2.11
+      node-gyp-build: 4.8.4
+      picomatch: 4.0.7
+      resolve-from: 5.0.0
+    transitivePeerDependencies:
+      - encoding
+      - rollup
+      - supports-color
 
   '@vercel/node@44.0.0(@emnapi/core@1.11.3)(@emnapi/runtime@1.11.3)(@vercel/build-utils@15.17.0)(rollup@4.66.0)(supports-color@10.0.0)':
     dependencies:
